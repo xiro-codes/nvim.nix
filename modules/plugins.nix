@@ -1,7 +1,7 @@
 { pkgs, config, lib, ... }:
 {
-
-  vimwiki.enable = true;
+  plugins = {
+    vimwiki.enable = true;
 
   codecompanion = {
     enable = true;
@@ -131,17 +131,18 @@
     };
   };
 
-  conform-nvim = {
-    enable = true;
-    settings = {
-      formatters_by_ft = {
-        nix = [ "nixpkgs_fmt" ];
-        rust = [ "rustfmt" ];
-        "_" = [ "trim_whitespace" ];
-      };
-      format_on_save = {
-        lspFallback = true;
-        timeoutMs = 500;
+    conform-nvim = {
+      enable = true;
+      settings = {
+        formatters_by_ft = {
+          nix = [ "nixpkgs_fmt" ];
+          rust = [ "rustfmt" ];
+          "_" = [ "trim_whitespace" ];
+        };
+        format_on_save = {
+          lspFallback = true;
+          timeoutMs = 500;
+        };
       };
     };
   };
