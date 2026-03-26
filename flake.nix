@@ -2,9 +2,9 @@
   description = "Nixvim Configuration Flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixvim = {
-      url = "github:nix-community/nixvim";
+      url = "github:nix-community/nixvim/nixos-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -20,10 +20,17 @@
             inherit pkgs;
             module = self.nixvimModules.default;
           };
+
           python = nixvim.legacyPackages.${system}.makeNixvimWithModule {
             inherit pkgs;
             module = self.nixvimModules.python;
           };
+
+          python-rust = nixvim.legacyPackages.${system}.makeNixvimWithModule {
+            inherit pkgs;
+            module = self.nixvimModules.python-rust;
+          };
+
           system-nvim = nixvim.legacyPackages.${system}.makeNixvimWithModule {
             inherit pkgs;
             module = self.nixvimModules.system;
@@ -34,9 +41,13 @@
       flake = {
         nixvimModules = rec {
           default = import ./modules/base.nix;
-          
+
           python = {
             imports = [ default ./modules/python.nix ];
+          };
+
+          python-rust = {
+            imports = [ default ./modules/python-rust.nix ];
           };
 
           system = {
