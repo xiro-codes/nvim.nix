@@ -35,12 +35,21 @@
             inherit pkgs;
             module = self.nixvimModules.system;
           };
+
+          erlang = nixvim.legacyPackages.${system}.makeNixvimWithModule {
+            inherit pkgs;
+            module = self.nixvimModules.erlang;
+          };
         };
       };
 
       flake = {
+        nixosModules.default = import ./modules/nixos.nix { inherit self; };
+
         nixvimModules = rec {
-          default = import ./modules/base.nix;
+          default = {
+            imports = [ ./modules/base.nix ];
+          };
 
           python = {
             imports = [ default ./modules/python.nix ];
@@ -52,6 +61,10 @@
 
           system = {
             imports = [ default ./modules/system.nix ];
+          };
+
+          erlang = {
+            imports = [ default ./modules/erlang.nix ];
           };
         };
       };
