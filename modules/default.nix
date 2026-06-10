@@ -1,7 +1,8 @@
-{ pkgs
-, config
-, lib
-, ...
+{
+  pkgs,
+  config,
+  lib,
+  ...
 }:
 let
   cfg = config.local.nixvim;
@@ -30,6 +31,7 @@ in
       nixpkgs-fmt
       neovide
       lazygit
+      nixfmt
     ];
     programs.nixvim =
       let

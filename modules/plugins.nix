@@ -1,7 +1,14 @@
-{ pkgs, config, lib, ... }:
 {
-  plugins = {
-    vimwiki.enable = true;
+  pkgs,
+  config,
+  lib,
+  ...
+}:
+let
+  cfg = config.local.nixvim;
+in
+{
+  vimwiki.enable = true;
 
   codecompanion = {
     enable = true;
@@ -10,9 +17,15 @@
         gemini = "function() return require('codecompanion.adapters').extend('gemini', { schema = { model = { default = 'gemini-3.1-pro' } } }) end";
       };
       strategies = {
-        chat = { adapter = "gemini"; };
-        inline = { adapter = "gemini"; };
-        agent = { adapter = "gemini"; };
+        chat = {
+          adapter = "gemini";
+        };
+        inline = {
+          adapter = "gemini";
+        };
+        agent = {
+          adapter = "gemini";
+        };
       };
     };
   };
@@ -29,12 +42,20 @@
         documentation.auto_show = true;
         menu.draw.columns = [
           [ "kind_icon" ]
-          [ "label" "label_description" ]
+          [
+            "label"
+            "label_description"
+          ]
           [ "source_name" ]
         ];
       };
       sources = {
-        default = [ "lsp" "path" "snippets" "buffer" ];
+        default = [
+          "lsp"
+          "path"
+          "snippets"
+          "buffer"
+        ];
         providers = {
           lsp.score_offset = 100;
           buffer.score_offset = 5;
@@ -42,8 +63,14 @@
       };
       keymap = {
         preset = "enter";
-        "<Tab>" = [ "select_next" "fallback" ];
-        "<S-Tab>" = [ "select_prev" "fallback" ];
+        "<Tab>" = [
+          "select_next"
+          "fallback"
+        ];
+        "<S-Tab>" = [
+          "select_prev"
+          "fallback"
+        ];
       };
     };
   };
@@ -104,14 +131,7 @@
       };
     };
   };
-  cmp = {
-    enable = true;
-    settings.sources = [
-      { name = "nvim_lsp"; }
-      { name = "path"; }
-      { name = "buffer"; }
-    ];
-  };
+
   treesitter = {
     enable = true;
     nixGrammars = true;
@@ -131,18 +151,18 @@
     };
   };
 
-    conform-nvim = {
-      enable = true;
-      settings = {
-        formatters_by_ft = {
-          nix = [ "nixpkgs_fmt" ];
-          rust = [ "rustfmt" ];
-          "_" = [ "trim_whitespace" ];
-        };
-        format_on_save = {
-          lspFallback = true;
-          timeoutMs = 500;
-        };
+  conform-nvim = {
+    enable = true;
+    settings = {
+      formatters_by_ft = {
+        nix = [ "nixfmt" ];
+        rust = [ "rustfmt" ];
+        json = [ "jq" ];
+        "_" = [ "trim_whitespace" ];
+      };
+      format_on_save = {
+        lspFallback = true;
+        timeoutMs = 500;
       };
     };
   };
